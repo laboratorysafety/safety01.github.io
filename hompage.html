@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>연구실안전관리시스템</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            scroll-behavior: smooth;
+            background-image: url('바탕화면.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.5);
+            z-index: -1;
+        }
+
+        /* 헤더 및 네비게이션 */
+        header {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.95) 0%, rgba(118, 75, 162, 0.95) 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .login-btn {
+            background: white;
+            color: #667eea;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* 히어로 섹션 */
+        .hero {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.8) 0%, rgba(118, 75, 162, 0.8) 100%);
+            color: white;
+            padding: 150px 2rem 100px;
+            text-align: center;
+            margin-top: 70px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s 0.4s both;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        /* 섹션 공통 스타일 */
+        section {
+            padding: 80px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 1rem auto;
+        }
+
+        /* 공지사항 섹션 */
+        .notice-section {
+            background: rgba(248, 249, 250, 0.8);
+        }
+
+        .notice-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .notice-item {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border-left: 4px solid #667eea;
+        }
+
+        .notice-item:hover {
+            transform: translateX(10px);
+        }
+
+        .notice-item h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .notice-date {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* 기능 카드 섹션 */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        /* 체크리스트 섹션 */
+        .checklist-section {
+            background: rgba(248, 249, 250, 0.8);
+        }
+
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .checklist-item {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .checklist-item label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        /* 비상 연락처 섹션 */
+        .emergency-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .emergency-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .emergency-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .emergency-card p {
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+        }
+
+        .emergency-card a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* 문의 섹션 */
+        .contact-section {
+            background: rgba(248, 249, 250, 0.8);
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* 푸터 */
+        footer {
+            background: rgba(51, 51, 51, 0.9);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* 애니메이션 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 반응형 디자인 */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .features-grid,
+            .checklist-grid,
+            .emergency-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 헤더 및 네비게이션 -->
+    <header>
+        <nav>
+            <div class="logo">연구실안전관리시스템</div>
+            <ul class="nav-links">
+                <li><a href="#home">홈</a></li>
+                <li><a href="#notice">공지사항</a></li>
+                <li><a href="#features">주요기능</a></li>
+                <li><a href="#checklist">안전점검</a></li>
+                <li><a href="#emergency">비상연락처</a></li>
+                <li><a href="#contact">문의하기</a></li>
+            </ul>
+            <a href="#" class="login-btn">로그인</a>
+        </nav>
+    </header>
+
+    <!-- 히어로 섹션 -->
+    <section id="home" class="hero">
+        <h1>연구실안전관리시스템</h1>
+        <p>안전한 연구 환경을 위한 통합 관리 시스템</p>
+        <div class="hero-buttons">
+            <a href="#features" class="btn btn-primary">시작하기</a>
+            <a href="#notice" class="btn btn-secondary">공지사항 보기</a>
+        </div>
+    </section>
+
+    <!-- 공지사항 섹션 -->
+    <section id="notice" class="notice-section">
+        <h2 class="section-title">공지사항</h2>
+        <div class="notice-list">
+            <div class="notice-item">
+                <h3>2024년 하반기 안전교육 실시 안내</h3>
+                <p>연구실 안전교육을 온라인으로 실시합니다. 모든 연구원은 필수 참여 바랍니다.</p>
+                <span class="notice-date">2024.12.15</span>
+            </div>
+            <div class="notice-item">
+                <h3>화학물질 관리 시스템 업데이트</h3>
+                <p>화학물질 관리 시스템이 업데이트되었습니다. 새로운 기능을 확인해주세요.</p>
+                <span class="notice-date">2024.12.10</span>
+            </div>
+            <div class="notice-item">
+                <h3>비상연락망 변경 안내</h3>
+                <p>비상연락망이 변경되었습니다. 최신 연락처를 확인해주세요.</p>
+                <span class="notice-date">2024.12.05</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 주요 기능 섹션 -->
+    <section id="features">
+        <h2 class="section-title">주요 기능</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🧪</div>
+                <h3>화학물질 관리</h3>
+                <p>연구실 내 화학물질을 체계적으로 관리하고 안전하게 보관할 수 있습니다.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>안전 교육</h3>
+                <p>온라인 안전 교육 자료와 동영상을 제공하여 안전 지식을 습득할 수 있습니다.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📋</div>
+                <h3>사고 보고</h3>
+                <p>연구실 내 사고 발생 시 신속하게 보고하고 관리할 수 있습니다.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3>안전 점검</h3>
+                <p>정기적인 안전 점검을 통해 연구실 안전 상태를 확인할 수 있습니다.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>통계 및 분석</h3>
+                <p>안전 관련 데이터를 분석하여 인사이트를 제공합니다.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔔</div>
+                <h3>알림 서비스</h3>
+                <p>중요한 안전 관련 정보를 실시간으로 알림 받을 수 있습니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 안전 점검 체크리스트 섹션 -->
+    <section id="checklist" class="checklist-section">
+        <h2 class="section-title">안전 점검 체크리스트</h2>
+        <div class="checklist-grid">
+            <div class="checklist-item">
+                <h3>화학물질 관리</h3>
+                <label><input type="checkbox"> 화학물질이 적절히 분류되어 보관됨</label>
+                <label><input type="checkbox"> MSDS가 최신 상태로 관리됨</label>
+                <label><input type="checkbox"> 위험물질 표시가 명확함</label>
+            </div>
+            <div class="checklist-item">
+                <h3>안전 장비</h3>
+                <label><input type="checkbox"> 소화기 유효기간 확인</label>
+                <label><input type="checkbox"> 비상샤워기 정상 작동</label>
+                <label><input type="checkbox"> 환기 시스템 정상 작동</label>
+            </div>
+            <div class="checklist-item">
+                <h3>일반 안전</h3>
+                <label><input type="checkbox"> 비상구 통로가 막히지 않음</label>
+                <label><input type="checkbox"> 전기 배선 안전 상태 양호</label>
+                <label><input type="checkbox"> 안전 수칙 게시판 부착</label>
+            </div>
+        </div>
+    </section>
+
+    <!-- 비상 연락처 섹션 -->
+    <section id="emergency">
+        <h2 class="section-title">비상 연락처</h2>
+        <div class="emergency-grid">
+            <div class="emergency-card">
+                <h3>🚨 긴급 상황</h3>
+                <p>119</p>
+                <p>소방서</p>
+            </div>
+            <div class="emergency-card">
+                <h3>🏥 응급실</h3>
+                <p>1588-5700</p>
+                <p>병원 응급실</p>
+            </div>
+            <div class="emergency-card">
+                <h3>🔧 안전 관리팀</h3>
+                <p>02-XXX-XXXX</p>
+                <p>평일 09:00 - 18:00</p>
+            </div>
+            <div class="emergency-card">
+                <h3>📞 24시간 비상연락</h3>
+                <p>010-XXXX-XXXX</p>
+                <p>24시간 운영</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 문의 섹션 -->
+    <section id="contact" class="contact-section">
+        <h2 class="section-title">문의하기</h2>
+        <form class="contact-form">
+            <div class="form-group">
+                <label for="name">이름</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">이메일</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="subject">제목</label>
+                <input type="text" id="subject" name="subject" required>
+            </div>
+            <div class="form-group">
+                <label for="message">문의 내용</label>
+                <textarea id="message" name="message" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">문의하기</button>
+        </form>
+    </section>
+
+    <!-- 푸터 -->
+    <footer>
+        <p>&copy; 2024 연구실안전관리시스템. All rights reserved.</p>
+        <p>안전한 연구 환경을 만들어갑니다.</p>
+    </footer>
+
+    <script>
+        // 폼 제출 처리
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('문의가 접수되었습니다. 빠른 시일 내에 답변드리겠습니다.');
+            this.reset();
+        });
+
+        // 부드러운 스크롤 (이미 CSS로 처리되지만 추가 보완)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
