@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>연구실안전관리시스템</title>
+    <!-- Materialize CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            scroll-behavior: smooth;
+            background-image: url('바탕화면.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.5);
+            z-index: -1;
+        }
+
+        /* 헤더 및 네비게이션 */
+        nav {
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.95) 0%, rgba(63, 81, 181, 0.95) 100%) !important;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        nav .brand-logo {
+            font-weight: 500;
+            font-size: 1.5rem;
+        }
+
+        nav ul a {
+            font-size: 1rem;
+        }
+
+        /* 히어로 섹션 */
+        .hero {
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.85) 0%, rgba(63, 81, 181, 0.85) 100%);
+            color: white;
+            padding: 150px 2rem 100px;
+            text-align: center;
+            margin-top: 64px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* 섹션 공통 스타일 */
+        section {
+            padding: 80px 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #424242;
+            font-weight: 400;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #2196F3;
+            margin: 1.5rem auto;
+            border-radius: 2px;
+        }
+
+        /* 공지사항 섹션 */
+        .notice-section {
+            background: rgba(250, 250, 250, 0.85);
+        }
+
+        .notice-item {
+            background: white;
+            border-radius: 4px;
+            transition: box-shadow 0.3s;
+            border-left: 4px solid #2196F3;
+        }
+
+        .notice-item:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .notice-item h3 {
+            color: #2196F3;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 1.3rem;
+        }
+
+        .notice-date {
+            color: #757575;
+            font-size: 0.9rem;
+        }
+
+        /* 기능 카드 섹션 */
+        .feature-card {
+            background: white;
+            border-radius: 4px;
+            text-align: center;
+            transition: box-shadow 0.3s;
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #2196F3;
+        }
+
+        .feature-card h3 {
+            color: #424242;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: #757575;
+        }
+
+        /* 체크리스트 섹션 */
+        .checklist-section {
+            background: rgba(250, 250, 250, 0.85);
+        }
+
+        .checklist-item {
+            background: white;
+            border-radius: 4px;
+            padding: 1.5rem;
+        }
+
+        .checklist-item h3 {
+            color: #424242;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .checklist-item label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            color: #424242;
+            margin-bottom: 0.5rem;
+        }
+
+        .checklist-item input[type="checkbox"]:checked + span {
+            color: #2196F3;
+        }
+
+        /* 비상 연락처 섹션 */
+        .emergency-card {
+            background: linear-gradient(135deg, #2196F3 0%, #3F51B5 100%);
+            color: white;
+            border-radius: 4px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: box-shadow 0.3s;
+        }
+
+        .emergency-card:hover {
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+
+        .emergency-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+
+        .emergency-card p {
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+        }
+
+        /* 문의 섹션 */
+        .contact-section {
+            background: rgba(250, 250, 250, 0.85);
+        }
+
+        .contact-form {
+            background: white;
+            border-radius: 4px;
+            padding: 2rem;
+        }
+
+        .input-field label {
+            color: #424242;
+        }
+
+        .input-field input:focus + label,
+        .input-field textarea:focus + label {
+            color: #2196F3 !important;
+        }
+
+        .input-field input:focus,
+        .input-field textarea:focus {
+            border-bottom: 1px solid #2196F3 !important;
+            box-shadow: 0 1px 0 0 #2196F3 !important;
+        }
+
+        /* 푸터 */
+        footer {
+            background: rgba(33, 33, 33, 0.9);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Materialize 버튼 커스터마이징 */
+        .btn {
+            border-radius: 4px;
+            text-transform: none;
+            font-weight: 500;
+        }
+
+        .btn-large {
+            padding: 0 2rem;
+            height: 48px;
+            line-height: 48px;
+        }
+
+        /* 반응형 디자인 */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav .brand-logo {
+                font-size: 1.2rem;
+            }
+
+            .hero {
+                padding: 120px 1rem 80px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 60px 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 헤더 및 네비게이션 -->
+    <nav>
+        <div class="nav-wrapper container">
+            <a href="#home" class="brand-logo">연구실안전관리시스템</a>
+            <a href="#" data-target="mobile-nav" class="sidenav-trigger"><i class="material-icons">menu</i></a>
+            <ul class="right hide-on-med-and-down">
+                <li><a href="#home">홈</a></li>
+                <li><a href="#notice">공지사항</a></li>
+                <li><a href="#features">주요기능</a></li>
+                <li><a href="#checklist">안전점검</a></li>
+                <li><a href="#emergency">비상연락처</a></li>
+                <li><a href="#contact">문의하기</a></li>
+                <li><a href="#" class="waves-effect waves-light btn white blue-text">로그인</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 모바일 네비게이션 -->
+    <ul class="sidenav" id="mobile-nav">
+        <li><a href="#home">홈</a></li>
+        <li><a href="#notice">공지사항</a></li>
+        <li><a href="#features">주요기능</a></li>
+        <li><a href="#checklist">안전점검</a></li>
+        <li><a href="#emergency">비상연락처</a></li>
+        <li><a href="#contact">문의하기</a></li>
+        <li><a href="#" class="waves-effect waves-light btn blue">로그인</a></li>
+    </ul>
+
+    <!-- 히어로 섹션 -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>연구실안전관리시스템</h1>
+            <p>안전한 연구 환경을 위한 통합 관리 시스템</p>
+            <div class="hero-buttons">
+                <a href="#features" class="waves-effect waves-light btn-large white blue-text">시작하기</a>
+                <a href="#notice" class="waves-effect waves-light btn-large blue lighten-1">공지사항 보기</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 공지사항 섹션 -->
+    <section id="notice" class="notice-section">
+        <div class="container">
+            <h2 class="section-title">공지사항</h2>
+            <div class="row">
+                <div class="col s12 m12 l12">
+                    <div class="card notice-item">
+                        <div class="card-content">
+                            <h3>2024년 하반기 안전교육 실시 안내</h3>
+                            <p>연구실 안전교육을 온라인으로 실시합니다. 모든 연구원은 필수 참여 바랍니다.</p>
+                            <span class="notice-date"><i class="tiny material-icons">access_time</i> 2024.12.15</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s12 m12 l12">
+                    <div class="card notice-item">
+                        <div class="card-content">
+                            <h3>화학물질 관리 시스템 업데이트</h3>
+                            <p>화학물질 관리 시스템이 업데이트되었습니다. 새로운 기능을 확인해주세요.</p>
+                            <span class="notice-date"><i class="tiny material-icons">access_time</i> 2024.12.10</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s12 m12 l12">
+                    <div class="card notice-item">
+                        <div class="card-content">
+                            <h3>비상연락망 변경 안내</h3>
+                            <p>비상연락망이 변경되었습니다. 최신 연락처를 확인해주세요.</p>
+                            <span class="notice-date"><i class="tiny material-icons">access_time</i> 2024.12.05</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 주요 기능 섹션 -->
+    <section id="features">
+        <div class="container">
+            <h2 class="section-title">주요 기능</h2>
+            <div class="row">
+                <div class="col s12 m6 l4">
+                    <div class="card feature-card">
+                        <div class="card-content">
+                            <div class="feature-icon">🧪</div>
+                            <h3>화학물질 관리</h3>
+                            <p>연구실 내 화학물질을 체계적으로 관리하고 안전하게 보관할 수 있습니다.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s12 m6 l4">
+                    <div class="card feature-card">
+                        <div class="card-content">
+                            <div class="feature-icon">📚</div>
+                            <h3>안전 교육</h3>
+                            <p>온라인 안전 교육 자료와 동영상을 제공하여 안전 지식을 습득할 수 있습니다.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s12 m6 l4">
+                    <div class="card feature-card">
+                        <div class="card-content">
+                            <div class="feature-icon">📋</div>
+                            <h3>사고 보고</h3>
+                            <p>연구실 내 사고 발생 시 신속하게 보고하고 관리할 수 있습니다.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s12 m6 l4">
+                    <div class="card feature-card">
+                        <div class="card-content">
+                            <div class="feature-icon">✅</div>
+                            <h3>안전 점검</h3>
+                            <p>정기적인 안전 점검을 통해 연구실 안전 상태를 확인할 수 있습니다.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s12 m6 l4">
+                    <div class="card feature-card">
+                        <div class="card-content">
+                            <div class="feature-icon">📊</div>
+                            <h3>통계 및 분석</h3>
+                            <p>안전 관련 데이터를 분석하여 인사이트를 제공합니다.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s12 m6 l4">
+                    <div class="card feature-card">
+                        <div class="card-content">
+                            <div class="feature-icon">🔔</div>
+                            <h3>알림 서비스</h3>
+                            <p>중요한 안전 관련 정보를 실시간으로 알림 받을 수 있습니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 안전 점검 체크리스트 섹션 -->
+    <section id="checklist" class="checklist-section">
+        <div class="container">
+            <h2 class="section-title">안전 점검 체크리스트</h2>
+            <div class="row">
+                <div class="col s12 m12 l4">
+                    <div class="card checklist-item">
+                        <div class="card-content">
+                            <h3>화학물질 관리</h3>
+                            <p>
+                                <label>
+                                    <input type="checkbox" />
+                                    <span>화학물질이 적절히 분류되어 보관됨</span>
+                                </label>
+                            </p>
+                            <p>
+                                <label>
+                                    <input type="checkbox" />
+                                    <span>MSDS가 최신 상태로 관리됨</span>
+                                </label>
+                            </p>
+                            <p>
+                                <label>
+                                    <input type="checkbox" />
+                                    <span>위험물질 표시가 명확함</span>
+                                </label>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s12 m12 l4">
+                    <div class="card checklist-item">
+                        <div class="card-content">
+                            <h3>안전 장비</h3>
+                            <p>
+                                <label>
+                                    <input type="checkbox" />
+                                    <span>소화기 유효기간 확인</span>
+                                </label>
+                            </p>
+                            <p>
+                                <label>
+                                    <input type="checkbox" />
+                                    <span>비상샤워기 정상 작동</span>
+                                </label>
+                            </p>
+                            <p>
+                                <label>
+                                    <input type="checkbox" />
+                                    <span>환기 시스템 정상 작동</span>
+                                </label>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s12 m12 l4">
+                    <div class="card checklist-item">
+                        <div class="card-content">
+                            <h3>일반 안전</h3>
+                            <p>
+                                <label>
+                                    <input type="checkbox" />
+                                    <span>비상구 통로가 막히지 않음</span>
+                                </label>
+                            </p>
+                            <p>
+                                <label>
+                                    <input type="checkbox" />
+                                    <span>전기 배선 안전 상태 양호</span>
+                                </label>
+                            </p>
+                            <p>
+                                <label>
+                                    <input type="checkbox" />
+                                    <span>안전 수칙 게시판 부착</span>
+                                </label>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 비상 연락처 섹션 -->
+    <section id="emergency">
+        <div class="container">
+            <h2 class="section-title">비상 연락처</h2>
+            <div class="row">
+                <div class="col s12 m6 l3">
+                    <div class="card emergency-card">
+                        <div class="card-content">
+                            <h3>🚨 긴급 상황</h3>
+                            <p><strong>119</strong></p>
+                            <p>소방서</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s12 m6 l3">
+                    <div class="card emergency-card">
+                        <div class="card-content">
+                            <h3>🏥 응급실</h3>
+                            <p><strong>1588-5700</strong></p>
+                            <p>병원 응급실</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s12 m6 l3">
+                    <div class="card emergency-card">
+                        <div class="card-content">
+                            <h3>🔧 안전 관리팀</h3>
+                            <p><strong>02-XXX-XXXX</strong></p>
+                            <p>평일 09:00 - 18:00</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col s12 m6 l3">
+                    <div class="card emergency-card">
+                        <div class="card-content">
+                            <h3>📞 24시간 비상연락</h3>
+                            <p><strong>010-XXXX-XXXX</strong></p>
+                            <p>24시간 운영</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 문의 섹션 -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">문의하기</h2>
+            <div class="row">
+                <div class="col s12 m10 offset-m1 l8 offset-l2">
+                    <div class="card contact-form">
+                        <div class="card-content">
+                            <form>
+                                <div class="row">
+                                    <div class="input-field col s12">
+                                        <i class="material-icons prefix">person</i>
+                                        <input id="name" type="text" class="validate" required>
+                                        <label for="name">이름</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="input-field col s12">
+                                        <i class="material-icons prefix">email</i>
+                                        <input id="email" type="email" class="validate" required>
+                                        <label for="email">이메일</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="input-field col s12">
+                                        <i class="material-icons prefix">title</i>
+                                        <input id="subject" type="text" class="validate" required>
+                                        <label for="subject">제목</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="input-field col s12">
+                                        <i class="material-icons prefix">message</i>
+                                        <textarea id="message" class="materialize-textarea" required></textarea>
+                                        <label for="message">문의 내용</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col s12 center">
+                                        <button type="submit" class="waves-effect waves-light btn-large blue">
+                                            <i class="material-icons right">send</i>문의하기
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="page-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col s12 center">
+                    <p>&copy; 2024 연구실안전관리시스템. All rights reserved.</p>
+                    <p>안전한 연구 환경을 만들어갑니다.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Materialize JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script>
+        // Materialize 초기화
+        document.addEventListener('DOMContentLoaded', function() {
+            // 사이드 네비게이션 초기화
+            var elems = document.querySelectorAll('.sidenav');
+            M.Sidenav.init(elems);
+
+            // 폼 제출 처리
+            document.querySelector('form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                M.toast({html: '문의가 접수되었습니다. 빠른 시일 내에 답변드리겠습니다.', classes: 'green'});
+                this.reset();
+            });
+
+            // 부드러운 스크롤
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        const sidenav = M.Sidenav.getInstance(document.getElementById('mobile-nav'));
+                        if (sidenav) sidenav.close();
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
